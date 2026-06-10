@@ -71,11 +71,11 @@ Ordering _scalarCmp(String a, String b) {
 }
 
 Option<Ordering> _cmpAsciiDigits(
-    int firstLhs,
-    int firstRhs,
-    _Peekable it1,
-    _Peekable it2,
-    ) {
+  int firstLhs,
+  int firstRhs,
+  _Peekable it1,
+  _Peekable it2,
+) {
   var n1 = _asciiToInt(firstLhs);
   var n2 = _asciiToInt(firstRhs);
   while (true) {
