@@ -1,0 +1,23 @@
+[package]
+name = "lexical-sort-generate"
+description = "Generator for lexical_sort Dart package alnum range table"
+version = "0.1.0"
+edition = "2024"
+authors = ["Ganesh Rathinavel <ganeshrvel@outlook.com>"]
+publish = false
+license = "MIT"
+repository = "https://github.com/ganeshrvel/pub_lexical_sort"
+homepage = "https://github.com/ganeshrvel/pub_lexical_sort"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Ganesh Rathinavel <ganeshrvel@outlook.com>"]
+publish = false
+repository = "https://github.com/ganeshrvel/pub_lexical_sort"
+homepage = "https://github.com/ganeshrvel/pub_lexical_sort"
+
+[dependencies]
+
+[workspace.dependencies]

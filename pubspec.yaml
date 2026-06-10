@@ -1,0 +1,15 @@
+name: lexical_sort
+description: Lexicographic and natural sort comparators for Dart, ported from the lexical_sort Rust crate.
+version: 1.0.0
+homepage: https://github.com/ganeshrvel/pub_lexical_sort
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  any_ascii: ^1.0.0+1
+  option_result: ^3.3.0
+
+dev_dependencies:
+  very_good_analysis: ^10.2.0
+  test: ^1.30.0
