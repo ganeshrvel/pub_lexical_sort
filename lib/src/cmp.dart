@@ -3,14 +3,18 @@ import 'package:lexical_sort/src/ordering.dart';
 import 'package:lexical_sort/src/unicode_alnum.dart';
 import 'package:option_result/option_result.dart';
 
+/// Converts an ASCII digit codepoint to its integer value.
 int _asciiToInt(int c) {
   return c - 0x30;
 }
 
+/// Returns true if [c] is an ASCII digit (0–9).
 bool _isAsciiDigit(int c) {
   return c >= 0x30 && c <= 0x39;
 }
 
+/// A peekable wrapper around [Iterator<int>] that allows looking ahead
+/// one element without consuming it.
 class _Peekable {
   _Peekable(this._iterator);
 
@@ -18,6 +22,7 @@ class _Peekable {
   Option<int> _peeked = const None();
   bool _hasPeeked = false;
 
+  /// Returns the next value without consuming it.
   Option<int> peek() {
     if (!_hasPeeked) {
       _peeked = _iterator.moveNext() ? Some(_iterator.current) : const None();
@@ -26,6 +31,7 @@ class _Peekable {
     return _peeked;
   }
 
+  /// Consumes and returns the next value.
   Option<int> next() {
     if (_hasPeeked) {
       final value = _peeked;
@@ -37,6 +43,8 @@ class _Peekable {
   }
 }
 
+/// Returns the ordering between [lhs] and [rhs], where alphanumeric
+/// characters sort after all other characters.
 Ordering _retOrdering(int lhs, int rhs) {
   final isLhsAlnum = isAlphanumeric(lhs);
   final isRhsAlnum = isAlphanumeric(rhs);
@@ -49,6 +57,8 @@ Ordering _retOrdering(int lhs, int rhs) {
   }
 }
 
+/// Compares [a] and [b] by Unicode scalar value. Used as a deterministic
+/// tiebreaker when the primary comparison yields equal.
 Ordering _scalarCmp(String a, String b) {
   final ra = a.runes.iterator;
   final rb = b.runes.iterator;
@@ -70,6 +80,10 @@ Ordering _scalarCmp(String a, String b) {
   }
 }
 
+/// Compares the ASCII digit runs starting at [firstLhs] and [firstRhs],
+/// consuming further digits from [it1] and [it2] as needed. Returns
+/// `None` if the runs are numerically equal, allowing the caller to
+/// continue comparing.
 Option<Ordering> _cmpAsciiDigits(
   int firstLhs,
   int firstRhs,
