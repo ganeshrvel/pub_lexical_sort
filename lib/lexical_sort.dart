@@ -47,3 +47,6 @@
 library;
 
 export 'src/cmp.dart';
+export 'src/iterate.dart';
+export 'src/ordering.dart';
+export 'src/unicode_alnum.dart';
